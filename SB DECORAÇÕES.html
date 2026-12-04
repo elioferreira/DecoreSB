@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decore SB — Pegue e Monte | Locação de Decoração</title>
+<meta name="description" content="Kits de decoração para festas: infantil, adulto, personagens, chá de bebê, mini festa e eventos. Escolha o tema, reserve e receba montado.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   RESET & TOKENS
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-dynamic: #C73A1E;
+
+  --coral:       #C73A1E;
+  --purple:      #3D1A6E;
+  --magenta:     #9B2159;
+  --gold:        #F2A93B;
+  --white:       #FFFFFF;
+  --ink:         #1E1B18;
+
+  --glass-bg:        rgba(255, 255, 255, 0.08);
+  --glass-bg-strong: rgba(255, 255, 255, 0.12);
+  --glass-border:    rgba(255, 255, 255, 0.16);
+  --glass-shadow:    0 20px 60px rgba(0, 0, 0, 0.15);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Manrope', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --pad: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dynamic);
+  color: var(--white);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Transição curta só para suavizar qualquer micro-salto de rAF */
+  transition: background-color 0.3s ease-out;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+em { font-style: italic; }
+
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.scroll-progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0%;
+  background: var(--gold);
+  z-index: 1100;
+  transition: width 0.08s linear;
+}
+
+/* ============ HEADER ============ */
+header {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 1280px;
+  z-index: 900;
+  padding: 10px 24px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 100px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 8px 32px rgba(0, 0, 0, 0.15);
+  transition: all 0.35s var(--ease);
+}
+header.scrolled {
+  top: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 12px 40px rgba(0, 0, 0, 0.20);
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  max-width: 1232px;
+  margin: 0 auto;
+  padding: 4px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.logo .mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+.logo small {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  display: block;
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.nav-links a {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.25s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0; height: 1.5px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease);
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--gold); }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.3s var(--ease);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.btn-primary:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20);
+}
+.btn-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.btn-sm { padding: 10px 20px; font-size: 0.72rem; }
+
+.burger {
+  display: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.10);
+  place-items: center;
+  flex-direction: column;
+  gap: 5px;
+}
+.burger span {
+  display: block;
+  width: 18px; height: 1.5px;
+  background: var(--white);
+  transition: 0.3s var(--ease);
+}
+.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ============ HERO ============ */
+.hero { padding: 160px 0 100px; position: relative; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  line-height: 0.98;
+}
+.hero .lead {
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 56px;
+}
+.hero-stats {
+  display: flex;
+  gap: 44px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.20);
+}
+.hero-stats div strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.hero-stats div span {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+.hero-previews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.preview {
+  aspect-ratio: 4 / 5;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 12px 32px rgba(0, 0, 0, 0.12);
+}
+.preview:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.15);
+}
+.preview::before {
+  content: '';
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c2);
+  top: 15%;
+  right: -18%;
+  filter: blur(1px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.20);
+}
+.preview::after {
+  content: '';
+  position: absolute;
+  width: 45%;
+  height: 55%;
+  background: var(--c3);
+  bottom: 0;
+  left: 12%;
+  border-radius: 200px 200px 0 0;
+  filter: blur(0.5px);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15);
+}
+.preview-label {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--white);
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 6px 12px;
+  border-radius: 100px;
+}
+.preview-dot {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  top: 22%;
+  left: 20%;
+  z-index: 2;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.8);
+}
+
+/* ============ SECTION BASE ============ */
+.section { padding: clamp(5rem, 10vw, 9rem) 0; }
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 56px;
+}
+.section-head .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 20px;
+}
+.section-head .label::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+.section-head h2 {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+.section-head p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 560px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.how { padding: clamp(4rem, 8vw, 6rem) 0; }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.step {
+  padding: 44px 36px 40px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.20),
+    0 12px 40px rgba(0, 0, 0, 0.12);
+  transition: all 0.35s var(--ease);
+}
+.step:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-4px);
+}
+.step-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 24px;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+.step h3 { font-size: 1.45rem; margin-bottom: 12px; color: var(--white); }
+.step p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); line-height: 1.65; }
+
+.marquee {
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  color: var(--white);
+  padding: 22px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.marquee-track {
+  display: inline-flex;
+  gap: 44px;
+  animation: marquee 40s linear infinite;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.marquee-track span { display: inline-flex; align-items: center; gap: 44px; }
+.marquee-track span::after {
+  content: '/';
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 300;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============ KITS ============ */
+.kits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.kit {
+  padding: 40px 32px 36px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.20),
+    0 12px 40px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+.kit:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 20px 50px rgba(0, 0, 0, 0.18);
+}
+.kit-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--gold);
+  margin-bottom: 24px;
+  display: block;
+}
+.kit h3 { font-size: 1.5rem; margin-bottom: 12px; line-height: 1.15; color: var(--white); }
+.kit p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.65;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+.kit-cta {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.3s, color 0.3s;
+}
+.kit:hover .kit-cta { gap: 14px; color: var(--gold); }
+
+/* ============ PORTFÓLIO ============ */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.filter-btn {
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  transition: all 0.25s var(--ease);
+}
+.filter-btn:hover {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+}
+.filter-btn.active {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 24px;
+}
+.work {
+  cursor: pointer;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.work.hide { display: none; }
+.work-visual {
+  aspect-ratio: 4 / 5;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+  transition: all 0.5s var(--ease);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.12);
+}
+.work:hover .work-visual {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 20px 50px rgba(0, 0, 0, 0.20);
+}
+.work-visual::before {
+  content: '';
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c2);
+  top: 12%;
+  right: -18%;
+  transition: transform 0.7s var(--ease);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.20);
+}
+.work:hover .work-visual::before { transform: scale(1.06); }
+.work-visual::after {
+  content: '';
+  position: absolute;
+  width: 44%;
+  height: 58%;
+  background: var(--c3);
+  bottom: 0;
+  left: 14%;
+  border-radius: 300px 300px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.15);
+}
+.work-orb {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--white);
+  top: 18%;
+  left: 18%;
+  z-index: 2;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.9);
+}
+.work-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--white);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 6px 12px;
+  border-radius: 100px;
+}
+.work-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.work-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.work-year {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+.portfolio-note {
+  text-align: center;
+  margin-top: 64px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.portfolio-note button {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: inherit;
+  font-family: inherit;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============ INSTAGRAM BAND ============ */
+.ig-band {
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+  background: rgba(0, 0, 0, 0.20);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.ig-band-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.ig-band .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.ig-band .label::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+.ig-band h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 640px;
+  color: var(--white);
+}
+
+.ig-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px 12px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 100px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.20), 0 2px 8px rgba(0, 0, 0, 0.10);
+  transition: all 0.4s var(--ease);
+  justify-self: end;
+  text-decoration: none;
+}
+.ig-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.ig-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #F9CE34 0%, #EE2A7B 50%, #6228D7 100%);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(238, 42, 123, 0.28);
+  transition: transform 0.4s var(--ease);
+}
+.ig-cta:hover .ig-logo { transform: rotate(-8deg) scale(1.06); }
+.ig-logo svg { width: 26px; height: 26px; fill: #FFFFFF; }
+.ig-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 4px;
+}
+.ig-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(30, 27, 24, 0.6);
+  font-weight: 600;
+  line-height: 1;
+}
+.ig-handle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.ig-arrow {
+  font-size: 1.2rem;
+  color: rgba(30, 27, 24, 0.5);
+  transition: transform 0.3s, color 0.3s;
+  line-height: 1;
+}
+.ig-cta:hover .ig-arrow { transform: translateX(4px); color: var(--coral); }
+
+/* ============ ORÇAMENTO ============ */
+.quote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+.quote-info h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+.quote-info > p {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 440px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+.quote-list {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+.quote-list li {
+  display: flex;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  align-items: flex-start;
+  line-height: 1.55;
+}
+.quote-list li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-top: 8px;
+  box-shadow: 0 0 8px var(--gold);
+}
+.quote-contact {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+}
+.quote-contact a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.quote-form {
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 44px 40px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    0 20px 60px rgba(0, 0, 0, 0.20);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.field { margin-bottom: 24px; }
+.field label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--white);
+  background: transparent;
+  transition: border-color 0.25s;
+}
+.field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFFFFF' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  padding-right: 24px;
+}
+.field select option { color: var(--ink); background: var(--white); }
+.field textarea { resize: vertical; min-height: 80px; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
+.quote-form .btn { width: 100%; margin-top: 8px; }
+.form-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 18px;
+  line-height: 1.5;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: #1A1418;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 88px 0 0;
+  font-size: 0.9rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 56px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer-brand .logo {
+  font-size: 1.6rem;
+  color: var(--white);
+  margin-bottom: 18px;
+}
+.footer-brand .logo .mark { color: var(--gold); }
+.footer-brand p {
+  max-width: 300px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.65);
+}
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+.footer-col ul { display: grid; gap: 12px; }
+.footer-col a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s;
+  font-size: 0.9rem;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-col li { color: rgba(255, 255, 255, 0.75); }
+
+.socials { display: flex; gap: 10px; margin-top: 28px; }
+.socials a {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid; place-items: center;
+  transition: 0.3s var(--ease);
+  color: rgba(255, 255, 255, 0.85);
+}
+.socials a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  transform: translateY(-3px);
+}
+.socials svg { width: 16px; height: 16px; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 28px 0;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.02em;
+}
+
+/* ============ WHATSAPP FLOAT ============ */
+.whats-float {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  z-index: 800;
+  height: 54px;
+  padding: 0 16px;
+  border-radius: 100px;
+  background: #25D366;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  transition: all 0.35s var(--ease);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.whats-float svg { width: 24px; height: 24px; fill: #fff; flex-shrink: 0; }
+.whats-float span { white-space: nowrap; }
+.whats-float:hover { background: #1eb858; transform: translateY(-3px); }
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 5, 15, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s var(--ease);
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+.modal {
+  background: rgba(20, 15, 25, 0.85);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 44px 40px;
+  position: relative;
+  transform: translateY(20px) scale(0.98);
+  transition: 0.35s var(--ease);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.20),
+    0 32px 80px rgba(0, 0, 0, 0.40);
+  color: var(--white);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-close {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 1.05rem;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: 0.25s;
+}
+.modal-close:hover { background: rgba(255, 255, 255, 0.20); }
+.modal h3 { font-size: 1.85rem; margin-bottom: 8px; color: var(--white); }
+.modal .modal-sub {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ============ RESPONSIVO ============ */
+@media (max-width: 1080px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+  .hero-previews { max-width: 520px; }
+  .steps { grid-template-columns: 1fr; }
+  .kits-grid { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  .ig-band-grid { grid-template-columns: 1fr; gap: 32px; }
+  .ig-cta { justify-self: start; }
+  .quote-grid { grid-template-columns: 1fr; gap: 56px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 48px; }
+}
+
+@media (max-width: 820px) {
+  header {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    width: calc(100% - 24px);
+    padding: 8px 16px;
+  }
+  .nav { grid-template-columns: auto auto; gap: 20px; padding: 2px 0; }
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(20, 15, 25, 0.60);
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    gap: 28px;
+    transform: translateY(-100%);
+    transition: transform 0.45s var(--ease);
+    z-index: 850;
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-links a {
+    font-size: 1.3rem;
+    letter-spacing: 0.14em;
+    color: var(--white);
+  }
+  .burger { display: grid; position: relative; z-index: 900; }
+  .nav-actions .btn { display: none; }
+  .hero { padding: 130px 0 70px; }
+  .hero-previews { grid-template-columns: 1fr 1fr; max-width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .kits-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; gap: 32px; }
+  .filters { gap: 6px; }
+  .filter-btn { padding: 8px 14px; font-size: 0.7rem; }
+  .hero-stats { gap: 28px; }
+  .hero-stats div strong { font-size: 1.5rem; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .quote-form { padding: 28px 20px; }
+  .modal { padding: 36px 24px; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .whats-float span { display: none; }
+  .whats-float { padding: 0; width: 54px; justify-content: center; }
+  .marquee-track { font-size: 0.95rem; gap: 32px; }
+  .marquee-track span { gap: 32px; }
+  .ig-cta { width: 100%; justify-content: space-between; }
+  .step { padding: 36px 24px 32px; }
+  .kit { padding: 32px 24px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header id="header">
+  <div class="nav">
+    <a href="#inicio" class="logo">
+      <span>Decore SB</span>
+      <small>Pegue e Monte</small>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#servicos">Kits</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#orcamento">Orçamento</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn btn-primary btn-sm" data-open-quote>Reservar kit</button>
+      <button class="burger" id="burger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="hero-eyebrow">Locação de decoração · São Borja / RS</span>
+      <h1>Decoração para <em>pegar, montar</em> e celebrar.</h1>
+      <p class="lead">
+        Kits completos de decoração para alugar. Escolha o tema, reserve a data e receba
+        montado — do aniversário infantil ao chá revelação, com elegância e praticidade.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-open-quote>Reservar meu kit</button>
+        <a href="#portfolio" class="btn btn-ghost">Ver kits</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>200+</strong><span>Kits alugados</span></div>
+        <div><strong>40+</strong><span>Temas</span></div>
+        <div><strong>5.0</strong><span>Avaliação</span></div>
+      </div>
+    </div>
+
+    <div class="hero-previews reveal">
+      <div class="preview" style="--c2:#F17B9A; --c3:#B82E5A">
+        <span class="preview-label">Infantil</span>
+        <span class="preview-dot"></span>
+      </div>
+      <div class="preview" style="--c2:#F2B23B; --c3:#A56415">
+        <span class="preview-label">Adulto</span>
+      </div>
+      <div class="preview" style="--c2:#5B9BE8; --c3:#1E4C8E">
+        <span class="preview-label">Personagens</span>
+      </div>
+      <div class="preview" style="--c2:#6BB560; --c3:#2E6B2A">
+        <span class="preview-label">Chá de bebê</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">Como funciona</span>
+      <h2>Do pedido <em>à festa pronta</em></h2>
+      <p>Simples, transparente e sem complicação. Você cuida dos convidados, a gente cuida da decoração.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Escolha o kit</h3>
+        <p>Navegue pelos temas e escolha o kit ideal. Todos os itens estão inclusos — nada de comprar peças soltas.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <h3>Reserva da data</h3>
+        <p>Fale com a gente pelo WhatsApp e garanta a data na agenda. Reservamos com sinal.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <h3>Montagem no local</h3>
+        <p>Vamos até o local do seu evento e fazemos a montagem. Você só aproveita o resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Fazendinha</span><span>Unicórnio</span><span>Heróis</span>
+    <span>Safári</span><span>Floral</span><span>Boho</span>
+    <span>Chá Revelação</span><span>Mini Festa</span><span>Princesas</span>
+    <span>Dinossauros</span><span>Tropical</span><span>Nude &amp; Gold</span>
+    <span>Fazendinha</span><span>Unicórnio</span><span>Heróis</span>
+    <span>Safári</span><span>Floral</span><span>Boho</span>
+    <span>Chá Revelação</span><span>Mini Festa</span><span>Princesas</span>
+    <span>Dinossauros</span><span>Tropical</span><span>Nude &amp; Gold</span>
+  </div>
+</div>
+
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">Kits</span>
+      <h2>Um kit para cada <em>tipo de festa</em></h2>
+      <p>Clique em qualquer categoria para iniciar sua reserva. Todos incluem painel, mesa posta e acessórios do tema.</p>
+    </div>
+
+    <div class="kits-grid">
+      <article class="kit reveal" data-open-quote data-tipo="Aniversário Infantil">
+        <span class="kit-num">/ 01</span>
+        <h3>Aniversário Infantil</h3>
+        <p>Painel temático, mesa posta, cilindros e balões. Pronto para encantar a criançada.</p>
+        <span class="kit-cta">Reservar →</span>
+      </article>
+
+      <article class="kit reveal" data-open-quote data-tipo="Aniversário Adulto">
+        <span class="kit-num">/ 02</span>
+        <h3>Aniversário Adulto</h3>
+        <p>Composições elegantes, do minimalista ao glamouroso, para brindar em grande estilo.</p>
+        <span class="kit-cta">Reservar →</span>
+      </article>
+
+      <article class="kit reveal" data-open-quote data-tipo="Personagens / Tema">
+        <span class="kit-num">/ 03</span>
+        <h3>Personagens</h3>
+        <p>Heróis, princesas, unicórnios e muito mais. Cenários lúdicos que encantam.</p>
+        <span class="kit-cta">Reservar →</span>
+      </article>
+
+      <article class="kit reveal" data-open-quote data-tipo="Chá de Bebê / Revelação">
+        <span class="kit-num">/ 04</span>
+        <h3>Chá de Bebê</h3>
+        <p>Delicadeza para celebrar a chegada do bebê. Painel, mesa e detalhes personalizados.</p>
+        <span class="kit-cta">Reservar →</span>
+      </article>
+
+      <article class="kit reveal" data-open-quote data-tipo="Mini Festa / Mesa Posta">
+        <span class="kit-num">/ 05</span>
+        <h3>Mini Festa</h3>
+        <p>Para comemorações íntimas: mesa posta, painel compacto e acessórios. Simples e bonito.</p>
+        <span class="kit-cta">Reservar →</span>
+      </article>
+
+      <article class="kit reveal" data-open-quote data-tipo="Evento Corporativo">
+        <span class="kit-num">/ 06</span>
+        <h3>Corporativo</h3>
+        <p>Decoração prática e sofisticada para eventos de empresa, confraternizações e lançamentos.</p>
+        <span class="kit-cta">Reservar →</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">Portfólio</span>
+      <h2>Kits que já fizeram <em>festas lindas</em></h2>
+      <p>Navegue por categoria e inspire-se. Clique em qualquer kit para reservar o seu no mesmo estilo.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="infantil">Infantil</button>
+      <button class="filter-btn" data-filter="adulto">Adulto</button>
+      <button class="filter-btn" data-filter="personagens">Personagens</button>
+      <button class="filter-btn" data-filter="cha">Chá de Bebê</button>
+      <button class="filter-btn" data-filter="minifesta">Mini Festa</button>
+      <button class="filter-btn" data-filter="corporativo">Corporativo</button>
+    </div>
+
+    <div class="portfolio-grid" id="gallery">
+
+      <article class="work reveal" data-cat="infantil">
+        <div class="work-visual" style="--c2:#F17B9A; --c3:#B82E5A">
+          <span class="work-tag">Infantil</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Fazendinha</h3>
+          <span class="work-year">2024</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="adulto">
+        <div class="work-visual" style="--c2:#F2B23B; --c3:#A56415">
+          <span class="work-tag">Adulto</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Nude &amp; Gold</h3>
+          <span class="work-year">2024</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="personagens">
+        <div class="work-visual" style="--c2:#5B9BE8; --c3:#1E4C8E">
+          <span class="work-tag">Personagens</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Heróis</h3>
+          <span class="work-year">2024</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="adulto">
+        <div class="work-visual" style="--c2:#F29571; --c3:#A5503A">
+          <span class="work-tag">Adulto</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Floral Boho</h3>
+          <span class="work-year">2023</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="infantil">
+        <div class="work-visual" style="--c2:#E8B858; --c3:#8F6229">
+          <span class="work-tag">Infantil</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Ursinho</h3>
+          <span class="work-year">2023</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="cha">
+        <div class="work-visual" style="--c2:#A88FD8; --c3:#5E4A8B">
+          <span class="work-tag">Chá de Bebê</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Chá Revelação</h3>
+          <span class="work-year">2024</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="adulto">
+        <div class="work-visual" style="--c2:#F08856; --c3:#A5501D">
+          <span class="work-tag">Adulto</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Tropical</h3>
+          <span class="work-year">2023</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="corporativo">
+        <div class="work-visual" style="--c2:#6B8DB8; --c3:#2E4A5E">
+          <span class="work-tag">Corporativo</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Corporativo</h3>
+          <span class="work-year">2024</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="personagens">
+        <div class="work-visual" style="--c2:#E85AB0; --c3:#A82A6B">
+          <span class="work-tag">Personagens</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Unicórnio</h3>
+          <span class="work-year">2023</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="minifesta">
+        <div class="work-visual" style="--c2:#8FBF5E; --c3:#517530">
+          <span class="work-tag">Mini Festa</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Mini Festa</h3>
+          <span class="work-year">2024</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="infantil">
+        <div class="work-visual" style="--c2:#5BC0A8; --c3:#2E6E5E">
+          <span class="work-tag">Infantil</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Dinossauros</h3>
+          <span class="work-year">2023</span>
+        </div>
+      </article>
+
+      <article class="work reveal" data-cat="cha">
+        <div class="work-visual" style="--c2:#D8B078; --c3:#8A6137">
+          <span class="work-tag">Chá de Bebê</span>
+          <span class="work-orb"></span>
+        </div>
+        <div class="work-meta">
+          <h3 class="work-title">Kit Chá Clássico</h3>
+          <span class="work-year">2024</span>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="portfolio-note reveal">
+      Não encontrou o tema? <button data-open-quote>Conte-nos sua ideia</button> — montamos kits personalizados.
+    </p>
+  </div>
+</section>
+
+<section class="ig-band" id="instagram">
+  <div class="container ig-band-grid">
+    <div class="reveal">
+      <span class="label">Instagram</span>
+      <h2>Mais fotos reais, bastidores e <em>novos temas</em></h2>
+    </div>
+    <a href="https://www.instagram.com/decoresb_pegueemonte/" target="_blank" rel="noopener" class="ig-cta reveal" aria-label="Siga a Decore SB no Instagram">
+      <span class="ig-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </span>
+      <span class="ig-text">
+        <span class="ig-label">Siga no Instagram</span>
+        <span class="ig-handle">@decoresb_pegueemonte</span>
+      </span>
+      <span class="ig-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="orcamento">
+  <div class="container quote-grid">
+    <div class="quote-info reveal">
+      <span style="display:inline-flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.85);margin-bottom:20px">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 12px var(--gold)"></span>
+        Reserva
+      </span>
+      <h2>Vamos montar <em>sua festa?</em></h2>
+      <p>Preencha o formulário e receba disponibilidade e valores em até 24 horas úteis. Sem compromisso.</p>
+
+      <ul class="quote-list">
+        <li>Kits completos com painel, mesa e acessórios</li>
+        <li>Peças higienizadas e revisadas</li>
+        <li>Montagem e assessoria até o final do evento</li>
+      </ul>
+
+      <p class="quote-contact">
+        Prefere conversar? <a href="#" data-wa-texto="Olá! Vim pelo site da Decore SB e gostaria de saber mais sobre os kits de decoração.">Fale no WhatsApp</a>.
+      </p>
+    </div>
+
+    <form class="quote-form reveal" id="quoteForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Ana Souza" required>
+        </div>
+        <div class="field">
+          <label for="telefone">WhatsApp</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(55) 99999-9999" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="tipo">Kit de interesse</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Selecione…</option>
+            <option>Aniversário Infantil</option>
+            <option>Aniversário Adulto</option>
+            <option>Personagens / Tema</option>
+            <option>Chá de Bebê / Revelação</option>
+            <option>Mini Festa / Mesa Posta</option>
+            <option>Evento Corporativo</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="data">Data da festa</label>
+          <input type="date" id="data" name="data">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="retirada">Data de retirada</label>
+          <input type="date" id="retirada" name="retirada">
+        </div>
+        <div class="field">
+          <label for="local">Cidade / Bairro</label>
+          <input type="text" id="local" name="local" placeholder="Ex.: Centro, São Borja">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="mensagem">Conte mais sobre a sua ideia</label>
+        <textarea id="mensagem" name="mensagem" placeholder="Tema, cores, referências…"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Enviar pedido</button>
+      <p class="form-hint">Ao enviar, você será direcionado ao nosso WhatsApp com os dados preenchidos.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="mark">D</span>
+          <span>Decore SB</span>
+        </div>
+        <p>Locação de decoração pegue e monte. Kits completos para festas infantis, adultas, chás, mini festas e eventos.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/decoresb_pegueemonte/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="#" data-wa-texto="Olá! Vim pelo site da Decore SB e gostaria de um orçamento." aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4 2.5 1 3 .8 3.6.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kits</h4>
+        <ul>
+          <li><a href="#portfolio">Aniversário Infantil</a></li>
+          <li><a href="#portfolio">Aniversário Adulto</a></li>
+          <li><a href="#portfolio">Personagens</a></li>
+          <li><a href="#portfolio">Chá de Bebê</a></li>
+          <li><a href="#portfolio">Mini Festa</a></li>
+          <li><a href="#portfolio">Corporativo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegue</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#servicos">Kits</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#orcamento">Reserva</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li>(55) 99126-0078</li>
+          <li>contato@decoresb.com.br</li>
+          <li>São Borja — RS e região</li>
+          <li><a href="https://www.instagram.com/decoresb_pegueemonte/" target="_blank" rel="noopener">@decoresb_pegueemonte</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Decore SB — Pegue e Monte.</span>
+      <span>Feito com carinho para celebrar ✦</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="whats-float" data-wa-texto="Olá! Vim pelo site da Decore SB e gostaria de um orçamento de decoração." aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4 2.5 1 3 .8 3.6.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="modal-overlay" id="quoteModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
+    <h3 id="modalTitle">Reservar meu kit</h3>
+    <p class="modal-sub">Preencha rapidinho e retornamos com disponibilidade e valores em até 24h úteis.</p>
+
+    <form id="modalForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="m-nome">Seu nome</label>
+          <input type="text" id="m-nome" placeholder="Ana Souza" required>
+        </div>
+        <div class="field">
+          <label for="m-telefone">WhatsApp</label>
+          <input type="tel" id="m-telefone" placeholder="(55) 99999-9999" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="m-tipo">Kit de interesse</label>
+          <select id="m-tipo" required>
+            <option value="">Selecione…</option>
+            <option>Aniversário Infantil</option>
+            <option>Aniversário Adulto</option>
+            <option>Personagens / Tema</option>
+            <option>Chá de Bebê / Revelação</option>
+            <option>Mini Festa / Mesa Posta</option>
+            <option>Evento Corporativo</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-data">Data da festa</label>
+          <input type="date" id="m-data">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="m-mensagem">Mensagem (opcional)</label>
+        <textarea id="m-mensagem" placeholder="Conte um pouco sobre o que você imagina…"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO
+   ========================================================= */
+const WHATSAPP_NUMBER = "5555991260078";
+
+/* =========================================================
+   FUNDO VIBRANTE — TRANSIÇÃO SUAVE ENTRE 3 CORES
+   A cor é interpolada sobre o progresso TOTAL do scroll
+   (0 = topo, 1 = fim), não por seção.
+   Isso elimina o efeito de "degraus" entre seções.
+   ========================================================= */
+const root = document.documentElement;
+const header = document.getElementById('header');
+const scrollProgress = document.getElementById('scrollProgress');
+
+// Pontos-chave [H (0-360), S (0-100), L (0-100)]
+const hslStops = [
+  [265, 62, 27],   // roxo       #3D1A6E (topo)
+  [180, 45, 43],   // verde-água #3C9E9E (meio)
+  [333, 65, 37]    // magenta    #9B2159 (fim)
+];
+
+function lerpFloat(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function lerpHue(h1, h2, t, direction = 'shortest') {
+  let delta = h2 - h1;
+
+  if (direction === 'shortest') {
+    delta = ((delta + 540) % 360) - 180;
+  } else if (direction === 'cw') {
+    delta = ((delta % 360) + 360) % 360;
+  } else if (direction === 'ccw') {
+    delta = -(((( -delta ) % 360) + 360) % 360);
+  }
+
+  return (h1 + delta * t + 360) % 360;
+}
+
+function updateDynamicScroll() {
+  const scrollY = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
+
+  // Barra de progresso
+  scrollProgress.style.width = `${progress * 100}%`;
+
+  // Header scrolled
+  header.classList.toggle('scrolled', scrollY > 30);
+
+  // Escala o progresso (0 a 1) entre os segmentos de hslStops
+  const segments = hslStops.length - 1;
+  const scaled = progress * segments;
+  const segmentIndex = Math.min(Math.floor(scaled), segments - 1);
+  const t = scaled - segmentIndex;
+
+  const c1 = hslStops[segmentIndex];
+  const c2 = hslStops[segmentIndex + 1];
+
+  // No trecho verde-água (180°) -> magenta (333°), 'cw' percorre o arco quente
+  // (azul/violeta/rosa) sem passar por tons apagados no centro
+  const hueDir = segmentIndex === 1 ? 'cw' : 'shortest';
+
+  const h = lerpHue(c1[0], c2[0], t, hueDir).toFixed(1);
+  const s = lerpFloat(c1[1], c2[1], t).toFixed(1);
+  const l = lerpFloat(c1[2], c2[2], t).toFixed(1);
+
+  root.style.setProperty('--bg-dynamic', `hsl(${h} ${s}% ${l}%)`);
+
+  // --- Nav ativo (baseado em seção, independente da cor) ---
+  const triggerPoint = scrollY + window.innerHeight * 0.4;
+  const sectionIds = ['inicio', 'como-funciona', 'servicos', 'portfolio', 'orcamento'];
+  let activeId = 'inicio';
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && triggerPoint >= el.offsetTop) activeId = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href').replace('#', '');
+    link.classList.toggle('active', href === activeId);
+  });
+}
+
+window.addEventListener('scroll', () => requestAnimationFrame(updateDynamicScroll), { passive: true });
+window.addEventListener('resize', updateDynamicScroll);
+updateDynamicScroll();
+
+/* ============ FILTRO ============ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const works = document.querySelectorAll('#gallery .work');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+
+    works.forEach(w => {
+      const match = filter === 'todos' || w.dataset.cat === filter;
+      if (match) {
+        w.classList.remove('hide');
+        w.style.opacity = '0';
+        w.style.transform = 'scale(0.96)';
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            w.style.opacity = '1';
+            w.style.transform = 'scale(1)';
+          }, 20);
+        });
+      } else {
+        w.style.opacity = '0';
+        w.style.transform = 'scale(0.96)';
+        setTimeout(() => w.classList.add('hide'), 200);
+      }
+    });
+  });
+});
+
+/* ============ REVEAL ============ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 55);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ============ MODAL ============ */
+const modal = document.getElementById('quoteModal');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(prefillTipo) {
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (prefillTipo) {
+    const sel = document.getElementById('m-tipo');
+    [...sel.options].forEach(o => { if (o.text === prefillTipo) sel.value = o.text; });
+  }
+  setTimeout(() => document.getElementById('m-nome').focus(), 300);
+}
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-open-quote]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    let tipo = el.dataset.tipo || null;
+    if (!tipo) {
+      const work = el.closest('.work');
+      if (work) {
+        const map = {
+          infantil: 'Aniversário Infantil',
+          adulto: 'Aniversário Adulto',
+          personagens: 'Personagens / Tema',
+          cha: 'Chá de Bebê / Revelação',
+          minifesta: 'Mini Festa / Mesa Posta',
+          corporativo: 'Evento Corporativo'
+        };
+        tipo = map[work.dataset.cat] || null;
+      }
+    }
+    openModal(tipo);
+  });
+});
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+/* ============ MÁSCARA DE TELEFONE ============ */
+document.querySelectorAll('input[type="tel"]').forEach(input => {
+  input.addEventListener('input', (e) => {
+    let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length > 6)      v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+    else if (v.length > 0) v = `(${v}`;
+    e.target.value = v;
+  });
+});
+
+/* ============ WHATSAPP ============ */
+function buildWhatsAppLink(dados) {
+  let msg = `Olá! Vim pelo site da Decore SB e gostaria de uma reserva.%0A%0A`;
+  msg += `*Nome:* ${dados.nome}%0A`;
+  msg += `*WhatsApp:* ${dados.telefone}%0A`;
+  msg += `*Kit de interesse:* ${dados.tipo}%0A`;
+  if (dados.data)     msg += `*Data da festa:* ${dados.data}%0A`;
+  if (dados.retirada) msg += `*Data de retirada:* ${dados.retirada}%0A`;
+  if (dados.local)    msg += `*Cidade/Bairro:* ${dados.local}%0A`;
+  if (dados.mensagem) msg += `%0A*Detalhes:* ${dados.mensagem}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+}
+function formatDateBR(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+document.getElementById('quoteForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const dados = {
+    nome:     document.getElementById('nome').value.trim(),
+    telefone: document.getElementById('telefone').value.trim(),
+    tipo:     document.getElementById('tipo').value,
+    data:     formatDateBR(document.getElementById('data').value),
+    retirada: formatDateBR(document.getElementById('retirada').value),
+    local:    document.getElementById('local').value.trim(),
+    mensagem: document.getElementById('mensagem').value.trim()
+  };
+  window.open(buildWhatsAppLink(dados), '_blank');
+});
+
+document.getElementById('modalForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const dados = {
+    nome:     document.getElementById('m-nome').value.trim(),
+    telefone: document.getElementById('m-telefone').value.trim(),
+    tipo:     document.getElementById('m-tipo').value,
+    data:     formatDateBR(document.getElementById('m-data').value),
+    mensagem: document.getElementById('m-mensagem').value.trim()
+  };
+  window.open(buildWhatsAppLink(dados), '_blank');
+  closeModal();
+  e.target.reset();
+});
+
+document.querySelectorAll('[data-wa-texto]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const texto = encodeURIComponent(link.dataset.waTexto);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${texto}`, '_blank');
+  });
+});
+
+/* ============ SCROLL SUAVE ============ */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+    const target = document.querySelector(targetId);
+    if (!target) return;
+    e.preventDefault();
+    const offset = 90;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
