@@ -11,29 +11,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-/* ============================================================
-   RESET & TOKENS
-   ============================================================ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
   --bg-dynamic: #C73A1E;
-
   --coral:       #C73A1E;
-  --purple:      #3D1A6E;
-  --magenta:     #9B2159;
   --gold:        #F2A93B;
   --white:       #FFFFFF;
   --ink:         #1E1B18;
-
   --glass-bg:        rgba(255, 255, 255, 0.08);
-  --glass-bg-strong: rgba(255, 255, 255, 0.12);
   --glass-border:    rgba(255, 255, 255, 0.16);
   --glass-shadow:    0 20px 60px rgba(0, 0, 0, 0.15);
-
   --font-display: 'Fraunces', Georgia, serif;
   --font-body:    'Manrope', system-ui, sans-serif;
-
   --radius-sm: 6px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -52,7 +42,6 @@ body {
   font-size: 16px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  /* Transição curta só para suavizar qualquer micro-salto de rAF */
   transition: background-color 0.3s ease-out;
 }
 
@@ -69,7 +58,6 @@ h1, h2, h3, h4 {
   color: var(--white);
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
 }
-
 em { font-style: italic; }
 
 .container {
@@ -223,25 +211,45 @@ header.scrolled {
 }
 .btn-sm { padding: 10px 20px; font-size: 0.72rem; }
 
+/* ============ BURGER (NOVO) ============ */
+/* ============ BURGER (NOVO) ============ */
 .burger {
   display: none;
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  background: rgba(255, 255, 255, 0.10);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%; /* Redondo fica mais elegante */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   place-items: center;
   flex-direction: column;
   gap: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+.burger:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 .burger span {
   display: block;
-  width: 18px; height: 1.5px;
-  background: var(--white);
-  transition: 0.3s var(--ease);
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform-origin: center;
 }
-.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.burger.open {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ============ HERO ============ */
 .hero { padding: 160px 0 100px; position: relative; }
@@ -335,10 +343,7 @@ header.scrolled {
     inset 0 1px 1px rgba(255, 255, 255, 0.25),
     0 12px 32px rgba(0, 0, 0, 0.12);
 }
-.preview:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.15);
-}
+.preview:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.15); }
 .preview::before {
   content: '';
   position: absolute;
@@ -392,11 +397,7 @@ header.scrolled {
 
 /* ============ SECTION BASE ============ */
 .section { padding: clamp(5rem, 10vw, 9rem) 0; }
-
-.section-head {
-  max-width: 720px;
-  margin-bottom: 56px;
-}
+.section-head { max-width: 720px; margin-bottom: 56px; }
 .section-head .label {
   display: inline-flex;
   align-items: center;
@@ -430,11 +431,7 @@ header.scrolled {
 }
 
 .how { padding: clamp(4rem, 8vw, 6rem) 0; }
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .step {
   padding: 44px 36px 40px;
   background: rgba(255, 255, 255, 0.08);
@@ -447,10 +444,7 @@ header.scrolled {
     0 12px 40px rgba(0, 0, 0, 0.12);
   transition: all 0.35s var(--ease);
 }
-.step:hover {
-  background: rgba(255, 255, 255, 0.14);
-  transform: translateY(-4px);
-}
+.step:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-4px); }
 .step-num {
   font-family: var(--font-display);
   font-style: italic;
@@ -487,23 +481,14 @@ header.scrolled {
   letter-spacing: 0.01em;
 }
 .marquee-track span { display: inline-flex; align-items: center; gap: 44px; }
-.marquee-track span::after {
-  content: '/';
-  color: var(--gold);
-  font-style: normal;
-  font-weight: 300;
-}
+.marquee-track span::after { content: '/'; color: var(--gold); font-style: normal; font-weight: 300; }
 @keyframes marquee {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
 
 /* ============ KITS ============ */
-.kits-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+.kits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .kit {
   padding: 40px 32px 36px;
   background: rgba(255, 255, 255, 0.08);
@@ -558,12 +543,7 @@ header.scrolled {
 .kit:hover .kit-cta { gap: 14px; color: var(--gold); }
 
 /* ============ PORTFÓLIO ============ */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 40px;
-}
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
 .filter-btn {
   padding: 10px 18px;
   border-radius: 100px;
@@ -577,11 +557,7 @@ header.scrolled {
   backdrop-filter: blur(12px);
   transition: all 0.25s var(--ease);
 }
-.filter-btn:hover {
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.12);
-}
+.filter-btn:hover { color: var(--white); border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.12); }
 .filter-btn.active {
   background: var(--white);
   color: var(--ink);
@@ -589,15 +565,8 @@ header.scrolled {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px 24px;
-}
-.work {
-  cursor: pointer;
-  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
-}
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+.work { cursor: pointer; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
 .work.hide { display: none; }
 .work-visual {
   aspect-ratio: 4 / 5;
@@ -709,7 +678,7 @@ header.scrolled {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* ============ INSTAGRAM BAND ============ */
+/* ============ INSTAGRAM ============ */
 .ig-band {
   padding: clamp(3.5rem, 6vw, 5rem) 0;
   background: rgba(0, 0, 0, 0.20);
@@ -762,7 +731,6 @@ header.scrolled {
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.20), 0 2px 8px rgba(0, 0, 0, 0.10);
   transition: all 0.4s var(--ease);
   justify-self: end;
-  text-decoration: none;
 }
 .ig-cta:hover {
   transform: translateY(-3px);
@@ -781,12 +749,7 @@ header.scrolled {
 }
 .ig-cta:hover .ig-logo { transform: rotate(-8deg) scale(1.06); }
 .ig-logo svg { width: 26px; height: 26px; fill: #FFFFFF; }
-.ig-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding-right: 4px;
-}
+.ig-text { display: flex; flex-direction: column; gap: 3px; padding-right: 4px; }
 .ig-label {
   font-size: 0.6rem;
   letter-spacing: 0.2em;
@@ -832,11 +795,7 @@ header.scrolled {
   max-width: 440px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
-.quote-list {
-  display: grid;
-  gap: 18px;
-  margin-bottom: 40px;
-}
+.quote-list { display: grid; gap: 18px; margin-bottom: 40px; }
 .quote-list li {
   display: flex;
   gap: 14px;
@@ -878,11 +837,7 @@ header.scrolled {
     inset 0 1px 1px rgba(255, 255, 255, 0.15),
     0 20px 60px rgba(0, 0, 0, 0.20);
 }
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .field { margin-bottom: 24px; }
 .field label {
   display: block;
@@ -1106,184 +1061,103 @@ footer {
 }
 
 @media (max-width: 820px) {
+  /* O SEGREDO: remove o backdrop-filter do header para o menu não bugar */
   header {
     top: 10px;
     left: 12px;
-    right: 12px;
-    width: auto; 
-    padding: 10px 20px;
-    transform: none; 
-    background: rgba(30, 20, 45, 0.85); 
-  }
-
-  .nav { 
-    grid-template-columns: 1fr auto; 
-    gap: 20px; 
-    padding: 0; 
-  }
-
-  /* AJUSTE DO LOGO AQUI */
-  .logo {
-    display: flex;
-    flex-direction: column; /* Empilha o nome e o subtítulo */
-    align-items: flex-start; /* Alinha à esquerda */
-    gap: 0; 
-    font-size: 1.2rem;
-  }
-  
-  .logo small {
-    display: block; /* Traz o "Pegue e Monte" de volta */
-    margin-top: 2px;
-    font-size: 0.5rem; /* Um pouquinho menor para caber bem */
-  }
-
-  .nav-actions .btn { 
-    display: none; 
-  }
-
-  .burger { 
-    display: grid; 
-    position: relative; 
-    z-index: 9999; 
-  }
-
-  .nav-links {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(20, 15, 25, 0.98); 
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    flex-direction: column;
-    justify-content: center;
-    gap: 32px;
-    z-index: 9000; 
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-
-  .nav-links.open { 
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .nav-links a {
-    font-size: 1.5rem;
-    letter-spacing: 0.14em;
-    color: var(--white);
-  }
-
-  .hero { 
-    padding: 130px 0 70px; 
-  }
-  
-  .hero-previews { 
-    grid-template-columns: 1fr 1fr; 
-    max-width: 100%; 
-  }
-
-@media (max-width: 820px) {
-  /* 1. CABEÇALHO: Removemos o efeito de vidro para não bugar o iOS */
-  header {
-    top: 10px;
-    left: 12px;
-    right: 12px;
-    width: auto; 
-    padding: 10px 20px;
-    transform: none; 
-    background: #2a1b40; /* Cor sólida em vez de transparente */
+    width: calc(100% - 24px);
+    padding: 8px 12px;
+    transform: none;
     backdrop-filter: none; 
     -webkit-backdrop-filter: none;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    background: rgba(20, 15, 25, 0.85); /* Fundo sólido no header */
+    z-index: 1000; /* Acima do menu */
   }
 
-  .nav { 
-    grid-template-columns: 1fr auto; 
-    gap: 20px; 
-    padding: 0; 
+  .nav {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 2px 0;
   }
 
-  /* 2. LOGO: Forçando o "Pegue e Monte" a aparecer embaixo */
   .logo {
-    display: flex !important;
-    flex-direction: column !important; 
-    align-items: flex-start !important; 
-    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    font-size: 1.12rem;
     line-height: 1.1;
-    gap: 2px !important;
+    min-width: 0;
   }
-  
-  .logo span {
-    font-size: 1.3rem;
-  }
-
   .logo small {
-    display: block !important; /* Força a exibição */
-    font-size: 0.55rem !important;
-    letter-spacing: 0.2em !important;
-    margin-top: 0 !important;
-    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.48rem;
+    letter-spacing: 0.2em;
+    margin-top: 3px;
   }
 
-  .nav-actions .btn { 
-    display: none; 
-  }
+  .burger { display: grid; }
+  .nav-actions .btn { display: none; }
 
-  /* O BOTÃO DO MENU FICA ACIMA DE TUDO */
-  .burger { 
-    display: grid; 
-    position: relative; 
-    z-index: 9999; 
-  }
-
-  /* 3. O MENU: Tela cheia, fundo SÓLIDO e centralizado */
+  /* MENU FULLSCREEN - AGORA FUNCIONA */
   .nav-links {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw; /* Ocupa toda a largura */
-    height: 100vh; /* Ocupa toda a altura */
-    background: #1A1418; /* Cor SÓLIDA (sem transparência) */
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    
-    display: flex;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh; 
+    height: 100dvh; /* Altura real do mobile (não pega a barra do navegador) */
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 40px; /* Espaço entre os links */
-    z-index: 9998; /* Abaixo do botão X, acima do resto */
-    
+    background: #150E1A; /* Cor sólida escura para NÃO vazar o texto do fundo */
+    gap: 16px;
+    transform: translateY(-100%);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-
-  .nav-links.open { 
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .nav-links a {
-    font-size: 1.4rem;
-    letter-spacing: 0.15em;
-    color: var(--white);
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  /* 4. AJUSTE DO CONTEÚDO DO SITE */
-  .hero { 
-    padding: 140px 0 70px; 
+    pointer-events: none;
+    transition:
+      transform 0.45s cubic-bezier(.22, .61, .36, 1),
+      opacity 0.3s ease,
+      visibility 0s 0.45s;
+    z-index: 900; /* Fica abaixo do header (1000) */
+    padding: 80px 24px 40px;
   }
   
-  .hero-previews { 
-    grid-template-columns: 1fr 1fr; 
-    max-width: 100%; 
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform 0.45s cubic-bezier(.22, .61, .36, 1),
+      opacity 0.3s ease,
+      visibility 0s;
   }
+  
+  .nav-links a {
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    color: #fff;
+    padding: 16px 24px;
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s;
+    border-radius: 12px;
+  }
+  
+  .nav-links a:last-child {
+    border-bottom: none;
+  }
+  
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--gold);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .hero { padding: 130px 0 70px; }
+  .hero-previews { grid-template-columns: 1fr 1fr; max-width: 100%; }
+}
 
 @media (max-width: 600px) {
   .kits-grid { grid-template-columns: 1fr; }
@@ -1303,6 +1177,13 @@ footer {
   .ig-cta { width: 100%; justify-content: space-between; }
   .step { padding: 36px 24px 32px; }
   .kit { padding: 32px 24px 28px; }
+}
+
+@media (max-width: 380px) {
+  .logo { font-size: 1rem; }
+  .logo small { font-size: 0.44rem; letter-spacing: 0.16em; }
+  .burger { width: 44px; height: 44px; border-radius: 12px; }
+  .burger span { width: 18px; }
 }
 </style>
 </head>
@@ -1327,7 +1208,7 @@ footer {
 
     <div class="nav-actions">
       <button class="btn btn-primary btn-sm" data-open-quote>Reservar kit</button>
-      <button class="burger" id="burger" aria-label="Abrir menu">
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -1486,7 +1367,6 @@ footer {
     </div>
 
     <div class="portfolio-grid" id="gallery">
-
       <article class="work reveal" data-cat="infantil">
         <div class="work-visual" style="--c2:#F17B9A; --c3:#B82E5A">
           <span class="work-tag">Infantil</span>
@@ -1618,7 +1498,6 @@ footer {
           <span class="work-year">2024</span>
         </div>
       </article>
-
     </div>
 
     <p class="portfolio-note reveal">
@@ -1849,36 +1728,23 @@ const WHATSAPP_NUMBER = "5555991260078";
 
 /* =========================================================
    FUNDO VIBRANTE — TRANSIÇÃO SUAVE ENTRE 3 CORES
-   A cor é interpolada sobre o progresso TOTAL do scroll
-   (0 = topo, 1 = fim), não por seção.
-   Isso elimina o efeito de "degraus" entre seções.
    ========================================================= */
 const root = document.documentElement;
 const header = document.getElementById('header');
 const scrollProgress = document.getElementById('scrollProgress');
 
-// Pontos-chave [H (0-360), S (0-100), L (0-100)]
 const hslStops = [
   [265, 62, 27],   // roxo       #3D1A6E (topo)
   [180, 45, 43],   // verde-água #3C9E9E (meio)
   [333, 65, 37]    // magenta    #9B2159 (fim)
 ];
 
-function lerpFloat(a, b, t) {
-  return a + (b - a) * t;
-}
+function lerpFloat(a, b, t) { return a + (b - a) * t; }
 
 function lerpHue(h1, h2, t, direction = 'shortest') {
   let delta = h2 - h1;
-
-  if (direction === 'shortest') {
-    delta = ((delta + 540) % 360) - 180;
-  } else if (direction === 'cw') {
-    delta = ((delta % 360) + 360) % 360;
-  } else if (direction === 'ccw') {
-    delta = -(((( -delta ) % 360) + 360) % 360);
-  }
-
+  if (direction === 'shortest') delta = ((delta + 540) % 360) - 180;
+  else if (direction === 'cw') delta = ((delta % 360) + 360) % 360;
   return (h1 + delta * t + 360) % 360;
 }
 
@@ -1887,13 +1753,9 @@ function updateDynamicScroll() {
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const progress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
 
-  // Barra de progresso
   scrollProgress.style.width = `${progress * 100}%`;
-
-  // Header scrolled
   header.classList.toggle('scrolled', scrollY > 30);
 
-  // Escala o progresso (0 a 1) entre os segmentos de hslStops
   const segments = hslStops.length - 1;
   const scaled = progress * segments;
   const segmentIndex = Math.min(Math.floor(scaled), segments - 1);
@@ -1901,9 +1763,6 @@ function updateDynamicScroll() {
 
   const c1 = hslStops[segmentIndex];
   const c2 = hslStops[segmentIndex + 1];
-
-  // No trecho verde-água (180°) -> magenta (333°), 'cw' percorre o arco quente
-  // (azul/violeta/rosa) sem passar por tons apagados no centro
   const hueDir = segmentIndex === 1 ? 'cw' : 'shortest';
 
   const h = lerpHue(c1[0], c2[0], t, hueDir).toFixed(1);
@@ -1912,7 +1771,6 @@ function updateDynamicScroll() {
 
   root.style.setProperty('--bg-dynamic', `hsl(${h} ${s}% ${l}%)`);
 
-  // --- Nav ativo (baseado em seção, independente da cor) ---
   const triggerPoint = scrollY + window.innerHeight * 0.4;
   const sectionIds = ['inicio', 'como-funciona', 'servicos', 'portfolio', 'orcamento'];
   let activeId = 'inicio';
@@ -1929,6 +1787,49 @@ function updateDynamicScroll() {
 window.addEventListener('scroll', () => requestAnimationFrame(updateDynamicScroll), { passive: true });
 window.addEventListener('resize', updateDynamicScroll);
 updateDynamicScroll();
+
+/* =========================================================
+   MENU MOBILE — CORRIGIDO
+   ========================================================= */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+
+function openMenu() {
+  navLinks.classList.add('open');
+  burger.classList.add('open');
+  burger.setAttribute('aria-expanded', 'true');
+  burger.setAttribute('aria-label', 'Fechar menu');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  navLinks.classList.remove('open');
+  burger.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+  burger.setAttribute('aria-label', 'Abrir menu');
+  document.body.style.overflow = '';
+}
+function toggleMenu() {
+  if (navLinks.classList.contains('open')) closeMenu();
+  else openMenu();
+}
+
+burger.addEventListener('click', toggleMenu);
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+/* Fecha o menu ao voltar para desktop */
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 820 && navLinks.classList.contains('open')) {
+    closeMenu();
+  }
+});
+
+/* Fecha o menu ao apertar ESC */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navLinks.classList.contains('open')) closeMenu();
+});
 
 /* ============ FILTRO ============ */
 const filterBtns = document.querySelectorAll('.filter-btn');
@@ -2081,25 +1982,7 @@ document.querySelectorAll('[data-wa-texto]').forEach(link => {
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${texto}`, '_blank');
   });
 });
-/* ============ MENU MOBILE (ABRIR/FECHAR) ============ */
-const burger = document.getElementById('burger');
-const navLinks = document.getElementById('navLinks');
 
-if (burger && navLinks) {
-  // Abre e fecha ao clicar no botão hambúrguer
-  burger.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    navLinks.classList.toggle('open');
-  });
-
-  // Fecha o menu automaticamente quando clica em um link
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      burger.classList.remove('open');
-      navLinks.classList.remove('open');
-    });
-  });
-}
 /* ============ SCROLL SUAVE ============ */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
