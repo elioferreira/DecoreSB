@@ -1112,54 +1112,54 @@ footer {
     right: 12px;
     width: auto; 
     padding: 10px 20px;
-    /* O SEGREDO ESTÁ AQUI: Remove a transformação do desktop */
     transform: none; 
-    /* Fundo mais escuro no celular para não vazar o texto de trás */
     background: rgba(30, 20, 45, 0.85); 
   }
 
   .nav { 
-    /* Logo na esquerda, botão na direita */
     grid-template-columns: 1fr auto; 
     gap: 20px; 
     padding: 0; 
   }
 
-  /* Esconde o "Pegue e Monte" no celular para não embolar */
-  .logo small {
-    display: none; 
-  }
+  /* AJUSTE DO LOGO AQUI */
   .logo {
+    display: flex;
+    flex-direction: column; /* Empilha o nome e o subtítulo */
+    align-items: flex-start; /* Alinha à esquerda */
+    gap: 0; 
     font-size: 1.2rem;
+  }
+  
+  .logo small {
+    display: block; /* Traz o "Pegue e Monte" de volta */
+    margin-top: 2px;
+    font-size: 0.5rem; /* Um pouquinho menor para caber bem */
   }
 
   .nav-actions .btn { 
     display: none; 
   }
 
-  /* O BOTÃO DO MENU FICA ACIMA DE TUDO */
   .burger { 
     display: grid; 
     position: relative; 
-    z-index: 9999; /* Acima do menu */
+    z-index: 9999; 
   }
 
-  /* O MENU EM TELA CHEIA */
   .nav-links {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(20, 15, 25, 0.98); /* Fundo quase sólido para não vazar nada */
+    background: rgba(20, 15, 25, 0.98); 
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     flex-direction: column;
     justify-content: center;
     gap: 32px;
-    z-index: 9000; /* Abaixo do botão de fechar, acima do resto */
-    
-    /* Animação suave de opacidade em vez de deslizar */
+    z-index: 9000; 
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -1176,14 +1176,15 @@ footer {
     color: var(--white);
   }
 
-  /* Ajustes do Hero para o celular */
   .hero { 
     padding: 130px 0 70px; 
   }
+  
   .hero-previews { 
     grid-template-columns: 1fr 1fr; 
     max-width: 100%; 
   }
+
 @media (max-width: 820px) {
   header {
     top: 10px;
@@ -2060,7 +2061,25 @@ document.querySelectorAll('[data-wa-texto]').forEach(link => {
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${texto}`, '_blank');
   });
 });
+/* ============ MENU MOBILE (ABRIR/FECHAR) ============ */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
 
+if (burger && navLinks) {
+  // Abre e fecha ao clicar no botão hambúrguer
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+
+  // Fecha o menu automaticamente quando clica em um link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+}
 /* ============ SCROLL SUAVE ============ */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
